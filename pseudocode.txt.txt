@@ -1,0 +1,73 @@
+
+START
+
+Initialize LCD, sensors, servo, relay, LEDs and buzzer
+Set pump state to OFF
+Initialize Serial Monitor
+
+REPEAT FOREVER
+
+    Read temperature
+    Read air humidity
+    Read light level
+    Read soil moisture
+    Read temperature potentiometer
+
+    Calculate temperature limit (20-40 C)
+    Calculate soil moisture percentage (0-100%)
+
+    IF DHT22 sensor error THEN
+        Turn OFF pump
+        Open window
+        Turn ON buzzer
+        Turn ON red LED
+        Turn OFF green and yellow LEDs
+        Display and log error
+        Wait 2 seconds
+        Restart loop
+    END IF
+
+    IF temperature > temperature limit THEN
+        Open window
+        Turn ON buzzer
+    ELSE
+        Close window
+        Turn OFF buzzer
+    END IF
+
+    IF soil moisture < 30% THEN
+        Turn ON pump
+    ELSE IF soil moisture >= 60% THEN
+        Turn OFF pump
+    ELSE
+        Keep previous pump state
+    END IF
+
+    IF light value > 300 THEN
+        Turn ON yellow LED
+    ELSE
+        Turn OFF yellow LED
+    END IF
+
+    IF temperature > temperature limit
+        OR air humidity > 50%
+        OR air humidity < 20%
+        OR soil moisture < 30% THEN
+
+        Turn ON red LED
+        Turn OFF green LED
+
+    ELSE
+        Turn OFF red LED
+        Turn ON green LED
+    END IF
+
+    Display temperature, limit and air humidity
+    Log sensor data in CSV format
+    Wait 2 seconds
+
+    Display soil moisture and pump status
+    Wait 2 seconds
+
+END REPEAT
+s
